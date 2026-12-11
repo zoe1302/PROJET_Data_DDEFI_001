@@ -3,6 +3,18 @@
 Une entrée par décision, datée, avec l'alternative rejetée et la raison. L'équipe qui vous audite lit ce fichier avant le code.
 Une décision sans alternative n'est pas une décision, c'est un constat.
 
+## 2026-12-11 : choix du sujet
+
+Décision : nous prédisons l'intensité carbone horaire de l'électricité française la veille à 18h, pour planifier la recharge nocturne d'une flotte de 50 bus électriques (données éCO2mix, RTE). Piste validée par Sitraka le 5 décembre.
+
+Alternatives rejetées :
+
+Prix négatifs de l'électricité : sujet déjà traité par un autre groupe.
+Sécurité nocturne des piétons et cyclistes à Marseille (BAAC) : pièges d'exposition et de causalité inversée difficiles à traiter en deux mois, et sujet non validé.
+Prévision de la production solaire à J+1 : dépend d'archives de prévisions météo difficiles à obtenir, sinon fuite de données.
+
+Pourquoi une régression plutôt qu'une classification : la décision est un classement des heures de la nuit. Prédire la valeur en gCO2eq/kWh permet de classer les heures et de rester compatible avec une OLS au jalon 2. La qualité est jugée sur la décision (part du gain maximal capturée), pas seulement sur l'erreur.
+
 ## 2026-10-14 · Cible : le défaut d'octobre, tel quel
 
 - Décision : la colonne `default payment next month` du jeu UCI est la cible, renommée `default`, sans retraitement.
