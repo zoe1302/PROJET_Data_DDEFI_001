@@ -1,7 +1,7 @@
 # PROJET_Data_DDEFI_001
 Groupe : Groupe 6
 Membres : Zoé Marciau, Amandine Queffelean, Jade Legay, Zoltan Nicot-Senneville
-Sujet : Mix énergétique frnacais, a définir
+Sujet : Sujet : Recharge décarbonée d'une flotte de bus électriques (éCO2mix, RTE)
 
 ---
 
