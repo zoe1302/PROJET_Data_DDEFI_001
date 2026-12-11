@@ -1,25 +1,39 @@
-# Cahier des charges : le score de défaut (fil rouge)
+# Cahier des charges : recharge décarbonée d'une flotte de bus électriques
 
-Six lignes, écrites après la séance 1, modifiées par pull request à chaque fois que le projet change d'avis.
+Six lignes, écrites au jalon 1, modifiées par pull request à chaque fois que le projet change d'avis.
 L'historique de ce fichier raconte comment le cadrage a évolué.
+
+**La persona** : nous sommes un cabinet de conseil en data (fictif), mandaté par la direction de l'énergie d'un réseau de bus urbain qui exploite 50 bus électriques.
+
+**La question en une phrase** : chaque soir à 18h, quelles 6 heures de la nuit (entre 20h et 6h) le responsable énergie doit-il réserver à la recharge de la flotte pour minimiser les émissions de CO2, sans laisser de bus non chargé au départ ?
 
 | Ligne | Réponse |
 |---|---|
-| **La décision servie** | Un analyste crédit décide, pour chaque client, d'accorder, de refuser ou de revoir à la main le renouvellement de sa ligne de crédit le mois prochain. |
-| **La cible** | `default` : 1 si le client n'a pas payé l'échéance d'octobre 2005. Une trace datée, pas « le client est risqué ». |
-| **La métrique** | Pour le comité : le coût attendu par dossier en euros au seuil choisi. Pour l'ingénieur : AUC, log-loss, Brier, courbe de calibration. |
-| **Les données** | UCI « Default of Credit Card Clients », 30 000 clients, 23 variables d'avril à septembre 2005, CC BY 4.0. Pas de variable postérieure à la cible : carte des fuites vide. |
-| **Les garde-fous** | `SEX` exclue (directive 2004/113/CE). `MARRIAGE` autorisée, audit d'équité au jalon 2. Score de crédit de personnes physiques : système à haut risque au sens de l'AI Act, annexe III, point 5 b. Le seuil est une décision métier écrite, pas une sortie du modèle. |
-| **Les livrables** | Ce dépôt : `make reproduce` et `make compare`, cinq tests, CI, `metrics.json`, `compare.json`, `DECISIONS.md`, fiche de modèle, fiche de données, plan de surveillance, mémo client, interface. |
+| **La décision servie** | Le responsable énergie choisit chaque soir à 18h les 6 créneaux d'une heure, parmi les 10 de la fenêtre 20h-6h, pendant lesquels le dépôt recharge les 50 bus (environ 15 MWh par nuit, 5,5 GWh par an). Contrainte dure : tous les bus chargés à 6h. |
+| **La cible** | `taux_co2` : intensité carbone de la production électrique française (gCO2eq/kWh) à chaque heure de la nuit suivante, publiée par RTE. Une valeur mesurée et datée, connue après coup, prédite la veille à 18h. Ne capture ni les émissions marginales, ni l'effet des exports sur le mix européen. |
+| **La métrique** | Pour le responsable énergie : la part du gain maximal capturée, (CO2 recharge fixe − CO2 modèle) / (CO2 recharge fixe − CO2 oracle), traduite en tonnes de CO2 évitées par an. Pour l'ingénieur : MAE et RMSE en gCO2eq/kWh. Seuil d'utilité : battre la recharge fixe de 0h à 6h et la persistance (demain = aujourd'hui à la même heure). |
+| **Les données** | éCO2mix, RTE, données nationales consolidées et définitives, au quart d'heure, 2019-2025 (environ 60 000 heures), Licence Ouverte Etalab 2.0. Consommation réalisée et prévue J-1, production par filière, échanges, intensité carbone. Carte des fuites : la production réalisée de la nuit à prédire est connue après la décision, elle est exclue. |
+| **Les garde-fous** | Seules les informations disponibles à 18h la veille : valeurs observées jusqu'à 18h, prévisions de consommation J-1, calendrier. Coupe temporelle, jeu de test lu une seule fois. 2022 (moitié du parc nucléaire à l'arrêt) exclue de l'entraînement, gardée comme test de dérive. Aucune donnée personnelle. AI Act : outil de planification, pas composant de sécurité du réseau, donc a priori pas « à haut risque ». Le choix des créneaux reste validé par le responsable énergie. |
+| **Les livrables** | Ce dépôt : `make reproduce` et `make compare`, tests, CI, `metrics.json`, `compare.json`, `DECISIONS.md`, fiche de modèle, fiche de données, plan de surveillance, mémo client, interface. Modèles : naïfs (recharge fixe, persistance), OLS au jalon 2, LightGBM pour la finale. |
 
 ## Ce que le projet ne fait pas
 
-- Il ne fixe pas le montant de la ligne de crédit, seulement la décision de renouvellement.
-- Il ne remplace pas l'analyste : il trie les dossiers et motive une revue manuelle.
-- Il ne s'applique pas à d'autres pays ni à d'autres années sans réentraînement : les données ont vingt ans.
+- Il ne décide pas de la quantité d'énergie à recharger, seulement des heures de recharge.
+- Il ne remplace pas le responsable énergie : il propose un planning, le responsable le valide ou le modifie.
+- Il ne mesure pas l'impact marginal réel de la recharge : il s'appuie sur l'intensité moyenne publiée par RTE.
+- Il ne s'applique pas tel quel à un autre pays : le mix français (nucléaire, peu de fossile) est très spécifique.
 
 ## Les questions posées au commanditaire (réponses supposées, à confirmer)
 
-1. Que coûte un bon client refusé ? Réponse retenue : 600 € de marge perdue (`config.yaml`).
-2. Que coûte un défaut accepté ? Réponse retenue : 4 500 € de perte attendue.
-3. Combien de dossiers peut-on revoir à la main par mois ? Pas encore répondu : conditionne la zone « revoir ».
+1. Combien d'heures de charge faut-il par nuit ? Réponse retenue : 6 heures pour 50 bus d'environ 300 kWh (`config.yaml`).
+2. Quelle est la fenêtre de disponibilité des bus au dépôt ? Réponse retenue : de 20h à 6h.
+3. Le coût de l'électricité compte-t-il aussi, ou seulement le CO2 ? Pas encore répondu : conditionne une éventuelle métrique secondaire en euros.
+
+## Qui nous sommes vraiment
+
+- **Zoé Marciau** : J'ai effectué lors de ma césure deux stages dans le domaine de l'énergie (audit de performance énergétique et modélisation de micro climat urbain). Je vais réaliser mon TFE en conseil en systèmes d'informations et projets DATA chez Oresys. J'ai choisi cette l'option DDeFI dnas cette optique et car je me suis rendu compte que la DATA était la clé de voute de nombreux projets dans des domaines variés. Ce sujet mêle DATA, énergie et un enjeu climatique qui me tient beaucoup à coeur et que je souhaites intégrer à mon parcours professionnel.
+- **Amandine Queffelean** : …
+- **Jade Legay** : …
+- **Zoltan Nicot-Senneville** : …
+
+Rôles : Données Zoé Marciau, Modèle [Prénom], Revue [Prénom], Métier et restitution [Prénom].
