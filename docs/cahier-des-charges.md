@@ -32,8 +32,8 @@ L'historique de ce fichier raconte comment le cadrage a évolué.
 ## Qui nous sommes vraiment
 
 - **Zoé Marciau** : J'ai effectué lors de ma césure deux stages dans le domaine de l'énergie (audit de performance énergétique et modélisation de micro climat urbain). Je vais réaliser mon TFE en conseil en systèmes d'informations et projets DATA chez Oresys. J'ai choisi cette l'option DDeFI dnas cette optique et car je me suis rendu compte que la DATA était la clé de voute de nombreux projets dans des domaines variés. Ce sujet mêle DATA, énergie et un enjeu climatique qui me tient beaucoup à coeur et que je souhaites intégrer à mon parcours professionnel.
-- **Amandine Queffelean** : …
+- **Amandine Queffelean** : Après avoir découvert la gestion de projet chez SUEZ Consulting puis l'audit financier chez KPMG lors de ma césure, je souhaite maintenant me tourner vers le conseil en transformation, où je débuterai chez Deloitte en TFE. C'est dans cette optique que j'ai choisi l'option DDEFI et la filière ADAD, afin de maîtriser les outils quantitatifs qui permettent d'éclairer concrètement les décisions d'entreprise. Ce sujet sur la recharge décarbonée s'inscrit directement dans cette démarche en reliant data, enjeux énergétiques et contraintes réelles d'exploitation.
 - **Jade Legay** : …
 - **Zoltan Nicot-Senneville** : …
 
-Rôles : Données Zoé Marciau, Modèle [Prénom], Revue [Prénom], Métier et restitution [Prénom].
+Rôles : Données Zoé Marciau, Modèle Amandine Queffelean, Revue [Prénom], Métier et restitution [Prénom].
